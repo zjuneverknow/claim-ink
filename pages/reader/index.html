@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claim Ink · 示例文档库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<header class="ci-top">
+  <div class="ci-brand"><span class="ci-logo" aria-hidden="true">⌁</span> Claim Ink</div>
+  <span class="ci-crumb" aria-hidden="true">/</span>
+  <span class="ci-doc-title">示例文档库</span>
+  <span class="ci-top-note">示例内容 · 标记保存在本机</span>
+</header>
+<main>
+  <!-- Shown until index.js runs. Opening the file directly (file://) blocks the script, so this is the only guidance then. -->
+  <p class="ci-static-warning" data-ci-static-warning>Claim Ink 是浏览器扩展，不能这样直接打开。请回到 <code>chrome://extensions</code>，选择“加载已解压的扩展程序”，再从工具栏图标打开示例文档（步骤见 README）。</p>
+  <ol class="ci-library" id="ci-library"></ol>
+  <p class="ci-library-note">用法：打开一份文档，点工具栏的「✦ 论点导览」，在右侧面板里逐条核对论点的候选出处。安装为浏览器扩展的步骤见项目 README。</p>
+</main>
+<script type="module" src="index.js"></script>
+</body>
+</html>

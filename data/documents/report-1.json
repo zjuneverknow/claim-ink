@@ -1,0 +1,70 @@
+{
+  "id": "report-1",
+  "title": "Riverside Transit Authority: 2025 Accessibility Report",
+  "file": "report-1.html",
+  "kind": "合成报告（示例）",
+  "minutes": 5,
+  "topics": [
+    {
+      "id": "findings",
+      "title": "核心主题 · 电梯维修与可用率",
+      "subtitle": "子论点 → 候选证据与限定条件",
+      "claims": [
+        {
+          "id": "a",
+          "label": "发现 01",
+          "text": "2025 年所有车站的无障碍水平都提升了 12%。",
+          "prompt": "对照时看：论点说的是「所有车站」和「无障碍水平」。12% 指的是什么，统计覆盖了哪些车站和时段？",
+          "sources": [
+            { "passageId": "rpt-cost", "section": "维修支出", "note": "12% 是电梯维修支出的增幅，不是无障碍水平" },
+            { "passageId": "rpt-scope", "section": "统计范围", "note": "只覆盖 120 个有电梯的车站，另外 60 个站不在统计内" },
+            { "passageId": "rpt-time", "section": "测量时段", "note": "只统计工作日 7 点到 19 点，周末和夜间没有数据" }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "发现 02",
+          "text": "电梯可用率从 91% 提高到 94%。",
+          "prompt": "对照时看：出处的两个数字和比较的年份，是否和论点一致？",
+          "sources": [
+            { "passageId": "rpt-uptime", "section": "电梯可用率", "note": "两个年份的可用率分别是 91% 和 94%" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "title": "核心主题 · 乘客反馈与建议",
+      "subtitle": "投诉、调查与下一步安排",
+      "claims": [
+        {
+          "id": "c",
+          "label": "观察 03",
+          "text": "乘客对无障碍服务的满意度显著提高。",
+          "prompt": "对照时看：投诉减少能不能说明满意度提高？调查覆盖了多少车站？",
+          "sources": [
+            { "passageId": "rpt-feedback", "section": "投诉数量", "note": "投诉减少了 230 件，这是投诉量，不是满意度" },
+            { "passageId": "rpt-survey", "section": "乘客调查", "note": "调查只在 18 个车站进行，共 2,400 份" }
+          ]
+        },
+        {
+          "id": "d",
+          "label": "建议 04",
+          "text": "报告建议下一轮投资改造仅靠坡道进站的车站。",
+          "prompt": "对照时看：这是报告的建议，还是已经确定的安排？",
+          "sources": [
+            { "passageId": "rpt-rec", "section": "下一步建议", "note": "这是报告提出的建议，尚未立项" }
+          ]
+        },
+        {
+          "id": "e",
+          "label": "未匹配 05",
+          "text": "电梯改造使全线客运量增长了 8%。",
+          "prompt": "对照时看：报告里有没有关于客运量的数据？",
+          "sources": [],
+          "searchTerms": ["ridership"]
+        }
+      ]
+    }
+  ]
+}

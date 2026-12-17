@@ -1,0 +1,50 @@
+/** All user-facing strings of the guide panel live here (Chinese, matching the high-fidelity prototype). */
+export const STRINGS = {
+  zh: {
+    guideTitle: '论点导览',
+    listLabel: '论点列表',
+    closeGuide: '收起论点导览',
+    subhead: '模拟 AI 概括 · 示例内容，未调用 AI 服务',
+    summarySystem: '系统：{withSources}/{total} 条有候选出处',
+    summaryYou: '你：{checked} 条已对照 · {issue} 条发现问题',
+    returnReading: '↩ 返回阅读',
+    nextUnreviewed: '下一条未核对（{count}）',
+    allReviewed: '全部论点已有标记',
+    resetAll: '清除本文全部标记',
+    resetConfirm: '再点一次，确认清除全部标记',
+    systemFound: '系统：找到 {count} 处候选出处',
+    systemMissing: '系统：未找到对应出处',
+    youUnreviewed: '你：未核对',
+    youChecked: '你：已对照原文',
+    youIssue: '你：发现问题',
+    youFlagged: '你：已标记待处理',
+    check: '✓ 已对照原文',
+    issue: '! 发现问题',
+    flag: '! 标记待处理',
+    undoMark: '撤销标记',
+    checkBlocked: '没有可对照的出处，无法核对措辞。',
+    sourcesLabel: '候选出处',
+    sourceCount: '出处 {index}/{count} · {section}',
+    locate: '查看原文 ↗',
+    notesLabel: '已看到的限定条件',
+    unmatchedExplain: '未找到对应出处不等于论点错误，也可能来自识别失败、检索遗漏或跨段概括。',
+    nextTitle: '接下来可以：',
+    searchDocument: '在原文中搜索「{term}」',
+    foot: '找到出处 ≠ 论点受到支持。「已对照原文」表示你读过出处，不代表论点成立。',
+    toastLocated: '已定位：出处 {index}/{count} · {section}。只是打开上下文，不改变你的标记',
+    toastReturned: '已返回刚才的阅读位置，高亮已清除',
+    toastReviewed: '已记录：{label}。系统的出处状态保持不变',
+    toastUndone: '已撤销：恢复为「{label}」',
+    toastReset: '已清除本文全部标记',
+    toastSearchHits: '原文中找到 {count} 处「{term}」',
+    toastSearchNone: '原文中没有找到「{term}」',
+    undo: '撤销',
+    locator: '核对中：{label} · 出处 {index}/{count} · {section}',
+    reviewGroup: '个人核对状态',
+  },
+};
+
+export function createT(lang) {
+  const table = STRINGS[lang] ?? STRINGS.zh;
+  return (key, vars = {}) => String(table[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? `{${name}}`);
+}

@@ -1,0 +1,49 @@
+# Development dependencies and generated bundles
+node_modules/
+dist/
+build/
+*.zip
+*.crx
+*.xpi
+.npm/
+*.log
+
+# Test artifacts and local browser profiles
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.browser-profile/
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Editor, agent, and operating system files
+.vscode/
+.idea/
+.mimosa/
+.codex/
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Internal handoff and course files
+docs/HANDOFF.md
+*.docx
+*.pptx
+*.xlsx
+*.pdf
+!docs/README.pdf

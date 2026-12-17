@@ -1,0 +1,70 @@
+{
+  "id": "study-1",
+  "title": "Rethinking Attention: How Structured Reading Supports Comprehension of Long Documents",
+  "file": "study-1.html",
+  "kind": "合成论文（示例）",
+  "minutes": 6,
+  "topics": [
+    {
+      "id": "results",
+      "title": "核心主题 · 结构化阅读的效果",
+      "subtitle": "子论点 → 候选证据与限定条件",
+      "claims": [
+        {
+          "id": "a",
+          "label": "研究发现 01",
+          "text": "结构化论点导览能够普遍提升读者的长期记忆。",
+          "prompt": "对照时看：论点说的是「普遍」和「长期」。三处出处覆盖的样本、测量内容与时间分别是什么？",
+          "sources": [
+            { "passageId": "src-a", "section": "研究结果", "note": "只报告了一次阅读后的即时回忆成绩，提升集中在先出现的论点上" },
+            { "passageId": "src-limit", "section": "样本与材料范围", "note": "样本只来自一所大学，文档只覆盖两个研究领域" },
+            { "passageId": "src-time", "section": "测量时间", "note": "只测了即时回忆，没有测长期记忆" }
+          ]
+        },
+        {
+          "id": "b",
+          "label": "研究发现 02",
+          "text": "显式连接论点与原文，对主题不熟悉的读者帮助更大。",
+          "prompt": "对照时看：出处在比较哪两类读者，这个比较的范围有多大？",
+          "sources": [
+            { "passageId": "src-b", "section": "主题熟悉程度", "note": "熟悉的读者获益更小，不熟悉的读者获益更明显" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interpretation",
+      "title": "核心主题 · 信任与使用建议",
+      "subtitle": "访谈归纳、作者建议与未匹配示例",
+      "claims": [
+        {
+          "id": "c",
+          "label": "访谈观察 03",
+          "text": "读者认为，能随时查看原文是信任论点导览的必要条件。",
+          "prompt": "对照时看：这是部分受访者的说法，还是对所有读者的结论？",
+          "sources": [
+            { "passageId": "src-c", "section": "访谈中的信任", "note": "是 12 名受访者的描述，不是全部 18 名" },
+            { "passageId": "src-c2", "section": "提出问题的需求", "note": "这一段只是有人提出了需求，不是结论" }
+          ]
+        },
+        {
+          "id": "d",
+          "label": "方法建议 04",
+          "text": "作者建议让读者检查或修正证据链接，并显式呈现不确定性。",
+          "prompt": "对照时看：这是作者的建议，还是已经验证过的结果？",
+          "sources": [
+            { "passageId": "src-d", "section": "作者建议", "note": "这是作者的建议，不是实验结论" }
+          ]
+        },
+        {
+          "id": "e",
+          "label": "未匹配示例 05",
+          "text": "这种阅读方式也能改善跨学科团队协作。",
+          "prompt": "对照时看：原文里有没有哪句话直接支持这个说法？",
+          "sources": [],
+          "searchTerms": ["collaboration"]
+        }
+      ]
+    }
+  ]
+}

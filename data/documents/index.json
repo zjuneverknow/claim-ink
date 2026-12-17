@@ -1,0 +1,18 @@
+[
+  {
+    "id": "study-1",
+    "title": "Rethinking Attention: How Structured Reading Supports Comprehension of Long Documents",
+    "file": "study-1.html",
+    "kind": "合成论文（示例）",
+    "minutes": 6,
+    "summary": "一篇编写的示例论文：检验结构化论点导览能否帮助读者核对 AI 概括。"
+  },
+  {
+    "id": "report-1",
+    "title": "Riverside Transit Authority: 2025 Accessibility Report",
+    "file": "report-1.html",
+    "kind": "合成报告（示例）",
+    "minutes": 5,
+    "summary": "一份编写的示例报告：用数字核对一条概括是否超出了统计范围。"
+  }
+]

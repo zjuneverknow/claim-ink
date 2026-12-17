@@ -1,0 +1,110 @@
+/* Reader page shell. Colour and size tokens mirror src/guide/tokens.js; tests/unit/tokens.test.js keeps them in sync. */
+:root {
+  --ci-ink: #202a35;
+  --ci-ink-2: #46525c;
+  --ci-muted: #5d6873;
+  --ci-line: #dfe3e0;
+  --ci-line-strong: #7b8790;
+  --ci-bg: #f4f5f3;
+  --ci-paper: #ffffff;
+  --ci-teal: #1f6f64;
+  --ci-teal-soft: #e2f2ed;
+  --ci-blue: #2f6299;
+  --ci-blue-soft: #eaf2fb;
+  --ci-highlight: #ffe27a;
+  --ci-focus: #1a73e8;
+  --ci-panel-width: 400px;
+  --ci-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --ci-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--ci-bg); color: var(--ci-ink); font: 13px/1.5 var(--ci-font); }
+button { font: inherit; }
+
+.ci-top { flex: none; min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--ci-paper); border-bottom: 1px solid var(--ci-line); }
+.ci-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.ci-logo { width: 24px; height: 24px; border-radius: 7px; background: var(--ci-teal); color: #fff; display: grid; place-items: center; font-size: 14px; }
+.ci-crumb { color: var(--ci-line-strong); }
+.ci-doc-title { min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ci-top-note { margin-left: auto; color: var(--ci-muted); font-size: 12px; white-space: nowrap; }
+
+.ci-toolbar { flex: none; min-height: 49px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 6px 14px 6px 20px; background: var(--ci-paper); border-bottom: 1px solid var(--ci-line); }
+.ci-tool { min-height: 32px; padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ci-ink-2); cursor: pointer; }
+.ci-tool:hover { background: var(--ci-bg); }
+.ci-tool[aria-expanded="true"] { background: var(--ci-bg); color: var(--ci-ink); font-weight: 600; }
+.ci-tool--guide { margin-left: 4px; border: 1px solid var(--ci-teal); color: var(--ci-teal); font-weight: 600; }
+.ci-tool--guide[aria-pressed="true"] { background: var(--ci-teal-soft); }
+.ci-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--ci-line); }
+.ci-find { display: flex; align-items: center; gap: 4px; }
+.ci-find[hidden] { display: none; }
+.ci-find input { min-height: 32px; width: 190px; padding: 4px 9px; border: 1px solid var(--ci-line-strong); border-radius: 8px; font: inherit; color: var(--ci-ink); background: #fff; }
+.ci-find input:focus-visible { outline: 3px solid var(--ci-focus); outline-offset: 1px; border-color: var(--ci-focus); }
+.ci-find-count { min-width: 34px; font-size: 12px; color: var(--ci-muted); }
+.ci-zoom-label { min-width: 42px; text-align: center; color: var(--ci-ink-2); font-size: 12px; }
+.ci-position { margin-left: auto; max-width: 40%; color: var(--ci-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* "You are checking …" bar: keeps claim identity visible while the reader looks at the document (paper-test finding F2, CI03). */
+.ci-locator { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 20px; background: var(--ci-blue-soft); color: #1f3d5c; border-bottom: 1px solid #d5e3f3; font-size: 13px; }
+.ci-locator[hidden] { display: none; }
+.ci-locator-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-locator-return { flex: none; margin-left: auto; min-height: 30px; padding: 3px 12px; border: 1px solid var(--ci-teal); border-radius: 8px; background: var(--ci-teal); color: #fff; font-weight: 600; cursor: pointer; }
+
+.ci-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+/* Guidance for someone who opened an HTML file directly; the scripts hide it once the page is running properly. */
+.ci-static-warning { margin: 12px 20px 0; padding: 10px 12px; border-radius: 8px; background: #fff4e5; color: #6b3a12; font-size: 13px; line-height: 1.7; }
+.ci-static-warning code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+/* The single row is pinned to the container's height (minmax(0, 1fr)); an auto row would grow to the panel's natural
+   height and make the whole page scroll, pushing the toolbar and the panel header off screen. */
+.ci-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 0; grid-template-rows: minmax(0, 1fr); }
+html[data-ci-guide="open"] .ci-layout { grid-template-columns: minmax(0, 1fr) var(--ci-panel-width); }
+claim-ink-guide { min-height: 0; min-width: 0; }
+html[data-ci-guide="closed"] claim-ink-guide { display: none; }
+.ci-reading { min-width: 0; overflow: auto; scroll-behavior: smooth; }
+.ci-reading:focus-visible { outline: 3px solid var(--ci-focus); outline-offset: -3px; }
+
+.ci-paper { width: min(790px, calc(100% - 56px)); margin: 28px auto 72px; padding: 56px 72px 64px; background: var(--ci-paper); border: 1px solid #ececea; box-shadow: 0 2px 12px rgba(23, 33, 42, .07); zoom: var(--ci-zoom, 1); }
+.ci-callout { margin: 0 0 22px; padding: 10px 12px; background: #edf5f2; color: #1f4f48; border-radius: 8px; font: 12px/1.6 var(--ci-font); }
+.ci-kicker { margin: 0 0 16px; text-align: center; text-transform: uppercase; letter-spacing: .15em; font-size: 11px; color: #5d6873; }
+.ci-title { margin: 0 auto 12px; max-width: 600px; text-align: center; font: 600 26px/1.3 var(--ci-serif); color: #222c30; }
+.ci-authors { margin: 0 0 30px; text-align: center; font: 13px var(--ci-serif); color: #46525c; }
+.ci-abstract { margin: 0 0 24px; padding: 14px 18px; background: #f8f9f7; border-left: 2px solid #a6c1b8; }
+.ci-abstract .ci-section { margin-top: 0; font-size: 14px; }
+.ci-section { margin: 26px 0 10px; font: 600 17px var(--ci-serif); color: #222c30; }
+.ci-copy { margin: 0 0 14px; font: 14.5px/1.9 var(--ci-serif); color: #343c3c; text-align: justify; }
+.ci-table { width: 100%; margin: 4px 0 18px; border-collapse: collapse; font: 13px/1.5 var(--ci-font); color: var(--ci-ink); }
+.ci-table caption { margin-bottom: 6px; text-align: left; font-size: 12px; color: var(--ci-muted); }
+.ci-table th, .ci-table td { padding: 6px 8px; border-bottom: 1px solid var(--ci-line); text-align: left; vertical-align: top; }
+.ci-table th { font-weight: 600; color: var(--ci-ink-2); }
+
+.ci-passage { border-radius: 2px; padding: 1px 0; transition: background .25s, box-shadow .25s; }
+.ci-passage--active { background: var(--ci-highlight); box-shadow: 0 0 0 3px var(--ci-highlight); animation: ci-pulse 1.4s ease-out 1; }
+@keyframes ci-pulse {
+  0% { box-shadow: 0 0 0 8px rgba(255, 226, 122, .55); }
+  100% { box-shadow: 0 0 0 3px var(--ci-highlight); }
+}
+.search-hit { background: #d9edff; box-shadow: 0 0 0 2px #d9edff; }
+
+.ci-boot-error { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: min(90vw, 560px); padding: 12px 16px; border-radius: 10px; background: #8a2020; color: #fff; font-size: 13px; line-height: 1.6; }
+.ci-boot-error[hidden] { display: none; }
+
+.ci-tool:focus-visible, .ci-locator-return:focus-visible, .ci-card:focus-visible, .search-hit:focus-visible { outline: 3px solid var(--ci-focus); outline-offset: 2px; }
+
+/* Library */
+.ci-library { list-style: none; margin: 0; padding: 24px; display: grid; gap: 12px; max-width: 860px; }
+.ci-card { display: block; padding: 16px 18px; background: var(--ci-paper); border: 1px solid var(--ci-line-strong); border-radius: 12px; color: var(--ci-ink); text-decoration: none; font-size: 14px; line-height: 1.6; }
+.ci-card:hover { border-color: var(--ci-teal); box-shadow: 0 2px 10px rgba(31, 111, 100, .14); }
+.ci-card-meta { display: block; margin-bottom: 4px; font-size: 12px; color: var(--ci-muted); }
+.ci-card-title { display: block; font-size: 15px; font-weight: 600; }
+.ci-library-note { max-width: 860px; margin: 0; padding: 0 24px 24px; color: var(--ci-muted); font-size: 13px; line-height: 1.7; }
+.ci-library-note a { color: var(--ci-blue); }
+
+@media (max-width: 1180px) {
+  .ci-top-note, .ci-position { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ci-reading { scroll-behavior: auto; }
+  .ci-passage { transition: none; }
+  .ci-passage--active { animation: none; }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-ci-document="study-1" data-ci-guide="closed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rethinking Attention: How Structured Reading Supports Comprehension of Long Documents</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<header class="ci-top">
+  <div class="ci-brand"><span class="ci-logo" aria-hidden="true">⌁</span> Claim Ink</div>
+  <span class="ci-crumb" aria-hidden="true">/</span>
+  <span class="ci-doc-title" id="ci-doc-title">Rethinking Attention: How Structured Reading Supports Comprehension of Long Documents</span>
+  <span class="ci-top-note">示例内容 · 标记保存在本机</span>
+</header>
+
+<nav class="ci-toolbar" aria-label="阅读工具">
+  <button id="ci-find-toggle" class="ci-tool" aria-expanded="false" aria-controls="ci-find-box">⌕ 查找</button>
+  <div id="ci-find-box" class="ci-find" hidden>
+    <input id="ci-find-input" type="text" placeholder="在本文中查找" aria-label="在本文中查找" autocomplete="off">
+    <span id="ci-find-count" class="ci-find-count" aria-live="polite"></span>
+    <button id="ci-find-prev" class="ci-tool" aria-label="上一处">↑</button>
+    <button id="ci-find-next" class="ci-tool" aria-label="下一处">↓</button>
+    <button id="ci-find-close" class="ci-tool" aria-label="关闭查找">×</button>
+  </div>
+  <span class="ci-sep" aria-hidden="true"></span>
+  <button id="ci-zoom-out" class="ci-tool" aria-label="缩小">−</button>
+  <span id="ci-zoom-label" class="ci-zoom-label" aria-live="polite">100%</span>
+  <button id="ci-zoom-in" class="ci-tool" aria-label="放大">＋</button>
+  <span class="ci-sep" aria-hidden="true"></span>
+  <button id="ci-guide-toggle" class="ci-tool ci-tool--guide" aria-pressed="false" aria-controls="claim-ink-guide">✦ 论点导览</button>
+  <span id="ci-position" class="ci-position">阅读位置：开头</span>
+</nav>
+
+<main class="ci-main">
+  <!-- Shown until page-boot.js runs. Opening the file directly (file://) blocks the script, so this is the only guidance then. -->
+  <p class="ci-static-warning" data-ci-static-warning>Claim Ink 是浏览器扩展，不能这样直接打开，论点导览不会工作。请回到 <code>chrome://extensions</code>，选择“加载已解压的扩展程序”，再从工具栏图标打开示例文档（步骤见 README）。</p>
+  <div class="ci-locator" id="ci-locator" hidden>
+    <span class="ci-locator-text"></span>
+    <button id="ci-locator-return" class="ci-locator-return">↩ 返回阅读</button>
+  </div>
+
+  <div class="ci-layout">
+    <section class="ci-reading" id="ci-reading" tabindex="0" aria-label="文档阅读区">
+    <article class="ci-paper" id="ci-paper" lang="en">
+      <p class="ci-callout" data-ci-disclaimer="true">示例内容：文章、数字与论点均为编写，用于演示核对流程；不是真实研究结果，也未调用 AI 服务。</p>
+      <p class="ci-kicker">Synthetic article · Team 8</p>
+      <h1 class="ci-title">Rethinking Attention: How Structured Reading Supports Comprehension of Long Documents</h1>
+      <p class="ci-authors">Fictional authors and results · Not a published study</p>
+
+      <div class="ci-abstract">
+        <h2 class="ci-section">Abstract</h2>
+        <p class="ci-copy">Readers often struggle to maintain a coherent understanding of long, information-dense documents. We investigate whether lightweight structural cues can help readers connect claims to evidence without interrupting their reading flow. Across two studies, we find that a claim-oriented overview can improve evidence recall, especially when readers can inspect the original passage on demand.</p>
+      </div>
+
+      <h2 class="ci-section">1. Introduction</h2>
+      <p class="ci-copy">Long documents ask readers to hold two things at once: the content of each page and the structure that connects the pages to each other. Readers who lose the second often finish a paper unable to say which evidence supports which conclusion.</p>
+      <p class="ci-copy">Generated summaries promise relief by compressing a document into a short list of claims. A summary is only useful, however, if a reader can tell with little effort whether each claim is actually backed by the text. This paper studies how the design of a claim overview affects that checking behaviour.</p>
+
+      <h2 class="ci-section">2. Related work</h2>
+      <p class="ci-copy">Research on document navigation has explored outlines, overviews and thumbnails as ways to orient readers in long texts. Work on reading with generated summaries has focused mostly on the quality of the summary itself; far less is known about how readers verify a summary while they read.</p>
+      <p class="ci-copy">Tools that link a summary back to its source passages report that readers value the links, but also that a link can be mistaken for an endorsement of the claim. We treat this ambiguity as a design problem rather than a failure of the reader.</p>
+
+      <h2 class="ci-section">3. Method</h2>
+      <p class="ci-copy">We ran two studies with graduate students. Study 1 compared a plain document view with a document view plus a claim-oriented overview. Study 2 added source links to the overview and asked participants to think aloud while checking claims.</p>
+      <table class="ci-table">
+        <caption>Table 1. Design of the two studies (illustrative).</caption>
+        <thead>
+          <tr><th scope="col">Study</th><th scope="col">Participants</th><th scope="col">Condition</th><th scope="col">Session length</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>18 graduate students</td><td>Document only, or document with a claim overview</td><td>40 minutes</td></tr>
+          <tr><td>2</td><td>12 graduate students</td><td>Document with a claim overview and source links</td><td>40 minutes, plus interview</td></tr>
+        </tbody>
+      </table>
+      <p class="ci-copy">Each session began with ten minutes of unaided reading, followed by a set of reading tasks. Participants then rated how much they trusted each claim and explained how they had decided.</p>
+      <p class="ci-copy">Recall was scored by two coders who counted the supporting evidence items a participant could name for each of six claims. Disagreements were resolved by discussion.</p>
+
+      <h2 class="ci-section">4. Results</h2>
+      <p class="ci-copy">Participants using the structured overview recalled more supporting evidence than those in the document-only condition. <span class="ci-passage" data-ci-passage="src-a">The difference was statistically significant (β = 0.31, SE = 0.09, p &lt; .01), with the largest gains observed for claims introduced in the first half of the document.</span> This pattern suggests that external structure may reduce the burden of maintaining earlier arguments in working memory.</p>
+      <p class="ci-copy">The benefit was not uniform across readers. <span class="ci-passage" data-ci-passage="src-b">Readers who reported higher prior familiarity with the topic showed smaller gains (β = −0.18, p = .04), whereas less familiar readers benefited more from explicit links between claims and source passages.</span> Interview data indicate that the ability to verify a summary against the original text was central to this effect.</p>
+
+      <h2 class="ci-section">4.1 Reader trust and source inspection</h2>
+      <p class="ci-copy">We next examined how readers evaluated automatically generated claim summaries. Participants did not treat summaries as authoritative by default. Instead, they inspected the source passage when a statement felt overly broad or when the supporting evidence was unclear.</p>
+      <p class="ci-copy">In post-study interviews, <span class="ci-passage" data-ci-passage="src-c">12 of 18 participants described source access as “necessary for trusting the overview”</span>; <span class="ci-passage" data-ci-passage="src-c2">4 participants said they wanted a way to flag summaries that appeared unsupported.</span> These observations point to a distinction between identifying a plausible claim and establishing that the document actually supports it.</p>
+      <p class="ci-copy">A small number of generated claims could not be mapped to a single passage. In these cases, evidence was distributed across multiple sections or the generated statement combined a result with an interpretation. <span class="ci-passage" data-ci-passage="src-uncertain">Three claims were marked as uncertain by the research team and excluded from the confirmatory analysis.</span> <span class="ci-passage" data-ci-passage="src-d">We therefore recommend keeping uncertainty visible and allowing readers to inspect or correct the evidence links.</span></p>
+
+      <h2 class="ci-section">5. Discussion</h2>
+      <p class="ci-copy">Taken together, our findings suggest that document structure is most useful when it remains connected to the text it summarizes. A compact, on-demand overview may support orientation while preserving the continuity of ordinary page-based reading.</p>
+      <p class="ci-copy">This study has several limitations. <span class="ci-passage" data-ci-passage="src-limit">The sample was drawn from a single university, and the documents covered only two research areas.</span> <span class="ci-passage" data-ci-passage="src-time">The study measured immediate evidence recall after one reading session; long-term retention was not assessed.</span> Future work should examine how readers respond to summaries with varying levels of uncertainty and whether reader confirmation improves calibration over time.</p>
+
+      <h2 class="ci-section">5.1 Implications for design</h2>
+      <p class="ci-copy">These results suggest that a claim overview should remain subordinate to the document. Tools that replace reading with summaries risk removing the very context readers need in order to judge a summary. A compact guide that opens on demand, points back to exact passages, and keeps a record of what has been checked may offer a middle ground between skimming and close reading.</p>
+
+      <h2 class="ci-section">6. Conclusion</h2>
+      <p class="ci-copy">Structured reading does not remove the work of understanding a document. It can, however, lower the cost of moving between a summary and its evidence. We see this reduction in navigation cost, rather than any improvement in the summary itself, as the most promising direction for reading tools that build on generated overviews.</p>
+    </article>
+  </section>
+  <claim-ink-guide id="claim-ink-guide"></claim-ink-guide>
+  </div>
+
+  <div class="ci-boot-error" id="ci-boot-error" hidden role="alert"></div>
+</main>
+
+<script type="module" src="../../src/app/page-boot.js"></script>
+</body>
+</html>

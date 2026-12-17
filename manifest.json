@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Claim Ink 论点导览",
+  "short_name": "Claim Ink",
+  "version": "1.0.0",
+  "description": "On-demand claim guide for checking AI summaries against source passages. HCI final project, Team 8.",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Claim Ink",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-guide": {
+      "suggested_key": { "default": "Ctrl+Shift+8", "mac": "Command+Shift+8" },
+      "description": "打开或收起论点导览"
+    }
+  },
+  "permissions": ["storage"]
+}
